@@ -1,97 +1,149 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Inventory Management App
 
-# Getting Started
+A React Native mobile application for managing inventory items with features to view all items, track low stock items, and create/edit/delete inventory entries.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+- **Dashboard View**: Navigate between different sections of the app
+- **All Items**: View all inventory items with their current stock quantities
+- **Low Stock Alert**: Filter and view items with stock below 15 units (highlighted in red)
+- **Create/Edit Items**: Add new inventory items or edit existing ones
+- **Delete Items**: Remove items from inventory
+- **Visual Indicators**: Low stock items are automatically highlighted in red
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Prerequisites
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+Before you begin, ensure you have met the following requirements:
 
+- **Node.js**: Version 20 or higher
+- **React Native**: Development environment set up
+- **Android Studio**: For Android development (if building for Android)
+- **Xcode**: For iOS development (if building for iOS, macOS only)
+- **CocoaPods**: For iOS dependencies (install via `bundle install`)
+
+For detailed setup instructions, visit the [React Native Environment Setup Guide](https://reactnative.dev/docs/set-up-your-environment).
+
+## Installation
+
+1. Clone the repository:
 ```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
+git clone <repository-url>
+cd yt
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
+2. Install dependencies:
 ```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+npm install
 ```
 
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
+3. For iOS, install CocoaPods dependencies:
 ```sh
+cd ios
 bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
 bundle exec pod install
+cd ..
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+## Running the App
+
+### Start Metro Bundler
+
+First, start the Metro bundler (JavaScript build tool):
 
 ```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
+npm start
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+### Run on Android
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+In a new terminal window:
 
-## Step 3: Modify your app
+```sh
+npm run android
+```
 
-Now that you have successfully run the app, let's make changes!
+Or use the custom script:
+```sh
+./scripts/run-android.sh
+```
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+### Run on iOS
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+In a new terminal window:
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+```sh
+npm run ios
+```
 
-## Congratulations! :tada:
+**Note**: iOS development requires macOS and Xcode.
 
-You've successfully run and modified your React Native App. :partying_face:
+## Project Structure
 
-### Now what?
+```
+yt/
+├── src/
+│   ├── Home.jsx          # Main dashboard component with navigation
+│   ├── Allitems.jsx      # Component to display list of items
+│   ├── Create.jsx        # Component for creating/editing items
+│   ├── LowStock.jsx      # Component for low stock items view
+│   ├── Post.jsx          # Additional component
+│   └── Story.jsx         # Additional component
+├── App.jsx               # Root component with state management
+├── android/              # Android native code
+├── ios/                  # iOS native code
+└── package.json          # Project dependencies
+```
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+## Technologies Used
 
-# Troubleshooting
+- **React Native**: 0.82.1
+- **React**: 19.1.1
+- **JavaScript/JSX**: For component development
+- **React Native Safe Area Context**: For safe area handling
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## Usage
 
-# Learn More
+1. **View All Items**: Tap on "ALL ITEMS" to see all inventory items
+2. **Check Low Stock**: Tap on "Low Stock" to view items with stock below 15 units
+3. **Add New Item**: 
+   - Tap on "Create"
+   - Enter item name and stock quantity
+   - Tap "Add item" button
+4. **Edit Item**: 
+   - Go to Create page
+   - Tap "Edit" next to an item
+   - Modify the details and tap "Edit Item"
+5. **Delete Item**: Tap "Delete" next to any item in the Create page
 
-To learn more about React Native, take a look at the following resources:
+## Development
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+### Running Tests
+
+```sh
+npm test
+```
+
+### Linting
+
+```sh
+npm run lint
+```
+
+## Troubleshooting
+
+- **Metro bundler issues**: Try clearing cache with `npm start -- --reset-cache`
+- **Android build issues**: Clean the build folder: `cd android && ./gradlew clean`
+- **iOS build issues**: Clean derived data and rebuild in Xcode
+- **Pod installation issues**: Run `cd ios && bundle exec pod install` again
+
+For more troubleshooting help, visit the [React Native Troubleshooting Guide](https://reactnative.dev/docs/troubleshooting).
+
+## Learn More
+
+- [React Native Documentation](https://reactnative.dev)
+- [React Native Getting Started](https://reactnative.dev/docs/getting-started)
+- [React Native Blog](https://reactnative.dev/blog)
+
+## License
+
+This project is private.
